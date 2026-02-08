@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Quiz 💖</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle, #ff5fa2, #000);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.85);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 0 25px #ff4d94;
+    }
+
+    h1 {
+        color: #ffb6d9;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        color: #ff69b4;
+        font-size: 20px;
+    }
+
+    .btn {
+        background: #ff4d94;
+        border: none;
+        color: black;
+        padding: 12px 20px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #ff8ccf;
+        transform: scale(1.05);
+    }
+
+    .options button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        background: black;
+        color: #ffb6d9;
+        border: 2px solid #ff4d94;
+        padding: 10px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .options button:hover {
+        background: #ff4d94;
+        color: black;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .reply {
+        font-size: 18px;
+        color: #ffd1e8;
+        margin: 20px 0;
+    }
+
+    .final {
+        font-size: 26px;
+        font-weight: bold;
+        color: #ffb6d9;
+        text-shadow: 0 0 10px #ff4d94;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+    <div id="start">
+        <h1>Hey Rimu Kimu 🫂😘<br>Your Ganda Bacha here!</h1>
+        <button class="btn" onclick="showPopup()">Let’s start the Quiz 💖</button>
+    </div>
+
+    <!-- RULE POPUP -->
+    <div id="popup" class="hidden">
+        <h2>Choose one option only 💗</h2>
+        <button class="btn" onclick="startQuiz()">Understood</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden">
+        <h2 id="question"></h2>
+        <div class="options" id="options"></div>
+    </div>
+
+    <!-- REPLY -->
+    <div id="replyBox" class="hidden">
+        <div class="reply" id="replyText"></div>
+        <button class="btn" onclick="nextQuestion()">Awww 💕</button>
+    </div>
+
+    <!-- FINAL -->
+    <div id="final" class="hidden">
+        <div class="final">
+            ❤️ Good. Because every answer leads to the same truth…<br><br>
+            I miss you so much, and I love you more than you know.
+        </div>
+    </div>
+
+</div>
+
+<script>
+const quizData = [
+    {
+        q: "💖 Question 1<br>What’s your favorite thing to do at night?",
+        options: [
+            "Sleep early 😴",
+            "Watch something 🎬",
+            "Scroll phone 📱",
+            "Talk to someone special 💬"
+        ],
+        replies: [
+            "Cute… but I’d still keep you up thinking about me.",
+            "Movies are nice, but I bet I’m more interesting.",
+            "Scrolling huh… so that’s how you found me. 😏",
+            "Good choice. I like being that person."
+        ]
+    },
+    {
+        q: "💖 Question 2<br>What kind of hugs do you like?",
+        options: [
+            "Quick ones 🤍",
+            "Long tight hugs 🤗",
+            "Surprise hugs 😌",
+            "Only from one person 💞"
+        ],
+        replies: [
+            "I’d turn that into a long one.",
+            "Dangerous answer… I won’t let go.",
+            "Then don’t be surprised when I miss you more.",
+            "Guess I’m lucky… because I want that to be me."
+        ]
+    },
+    {
+        q: "💖 Question 3<br>Pick one feeling:",
+        options: [
+            "Butterflies 🦋",
+            "Comfort 🫶",
+            "Excitement 🔥",
+            "All of the above 😌"
+        ],
+        replies: [
+            "So I make your heart nervous, huh?",
+            "That’s rare… I’ll protect that feeling.",
+            "Careful… I might be addicted to you.",
+            "Yeah… that’s exactly how I feel with you."
+        ]
+    },
+    {
+        q: "💖 Question 4<br>If we were together right now, what would you want?",
+        options: [
+            "A hug 🤍",
+            "Hand holding ✋",
+            "Long talk 💬",
+            "Just to stay close 🥹"
+        ],
+        replies: [
+            "Come here then… even if it’s just in my heart.",
+            "I’d never let go.",
+            "I could listen to you forever.",
+            "That’s dangerous… I’d fall even harder."
+        ]
+    },
+    {
+        q: "💖 FINAL QUESTION 😏<br>Who are you thinking about right now?",
+        options: [
+            "Me 😌",
+            "Me but pretending not to 😏",
+            "Obviously you 💖",
+            "All answers are me"
+        ],
+        replies: [
+            "",
+            "",
+            "",
+            ""
+        ]
+    }
+];
+
+let current = 0;
+
+function showPopup() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("popup").classList.remove("hidden");
+}
+
+function startQuiz() {
+    document.getElementById("popup").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = quizData[current];
+    document.getElementById("question").innerHTML = q.q;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => selectOption(i);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function selectOption(index) {
+    document.getElementById("quiz").classList.add("hidden");
+
+    if (current === quizData.length - 1) {
+        document.getElementById("final").classList.remove("hidden");
+        return;
+    }
+
+    document.getElementById("replyText").innerText = quizData[current].replies[index];
+    document.getElementById("replyBox").classList.remove("hidden");
+}
+
+function nextQuestion() {
+    document.getElementById("replyBox").classList.add("hidden");
+    current++;
+    document.getElementById("quiz").classList.remove("hidden");
+    loadQuestion();
+}
+</script>
+
+</body>
+</html>
